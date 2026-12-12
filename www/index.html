@@ -185,6 +185,7 @@ document.getElementById("pg2").onclick=jump;document.getElementById("pc").onclic
 function go(d){const n=Math.max(0,Math.min(book.p.length-1,pg+d));if(n===pg)return;an=d;pg=n;card=null;sheet=null;showSheet();reader();M.scrollTop=0}
 function closeBook(){book=null;sheet=null;card=null;const o=document.getElementById("sh");if(o)o.remove();render()}
 window.addEventListener("hashchange",()=>{if(location.hash!=="#read"&&book)closeBook()});
+try{const A=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.App;if(A)A.addListener("backButton",()=>{if(book)closeBook();else if(tab!=="lib"){tab="lib";render()}else A.exitApp()})}catch(e){}
 document.onkeydown=e=>{if(!book)return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)};
 render();
 </script></body></html>
