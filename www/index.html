@@ -91,13 +91,13 @@ M.querySelectorAll("[data-sh]").forEach(b=>b.onclick=()=>{fl.s=b.dataset.sh;lib(
 M.querySelectorAll("[data-st]").forEach(x=>x.onclick=e=>{e.stopPropagation();const o=[undefined,"plan","reading","done"],id=x.dataset.st,nx=o[(o.indexOf(S.st[id])+1)%4];if(nx)S.st[id]=nx;else delete S.st[id];save();lib()});
 if(!M.querySelector(".book"))M.insertAdjacentHTML("beforeend",'<p class="empty">—</p>');
 g("fl").onchange=e=>{fl.l=e.target.value;lib()};g("fv").onchange=e=>{fl.v=e.target.value;lib()};
-M.insertAdjacentHTML("beforeend",`<div class="row" style="border:0;margin-top:14px"><select id="ul">${["en","ru","uz"].map(x=>`<option value="${x}" ${ul===x?"selected":""}>${x.toUpperCase()}</option>`).join("")}</select><button class="btn" id="up" style="margin:0">${t("upl")}</button></div><p class="mut" id="um"></p><input type="file" id="fi" accept=".txt,.epub,.fb2" hidden>`);
+M.insertAdjacentHTML("beforeend",`<div class="row" style="border:0;margin-top:14px"><select id="ul">${["en","ru","uz"].map(x=>`<option value="${x}" ${ul===x?"selected":""}>${x.toUpperCase()}</option>`).join("")}</select><button class="btn" id="up" style="margin:0">${t("upl")}</button></div><p class="mut" id="um"></p><input type="file" id="fi" hidden>`);
 g("ul").onchange=e=>{ul=e.target.value};g("up").onclick=()=>g("fi").click();
 g("fi").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const r=await readBook(f),pp=paginate2(r.paras,r.ch);if(!pp.pages.length)throw 0;S.mine.push({id:"u"+Date.now(),lang:r.lang||ul,lv:"",title:r.title||f.name.replace(/\.[^.]+$/,""),au:r.author||"",cover:r.cover||"",chapters:pp.chapters,p:pp.pages});save();lib()}catch(x){g("um").textContent=t("uplErr")}}}
 function wrapW(p,w){let o="",l=0;for(const m of p.matchAll(w)){o+=esc(p.slice(l,m.index))+`<span class="w">${esc(m[0])}</span>`;l=m.index+m[0].length}return o+esc(p.slice(l))}
 const CH=/^(глава|часть|chapter|part|bob|qism)(?=[\s.:\d]|$)/i,RN=/^[IVXLC]+\.?$/;
 function shrink(u){return new Promise(r=>{const i=new Image();i.onload=()=>{const k=Math.min(1,150/i.width),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",.7))};i.onerror=()=>r("");i.src=u})}
-async function readBook(f){const n=f.name.toLowerCase(),buf=await f.arrayBuffer();
+async function readBook(f){let n=f.name.toLowerCase(),buf=await f.arrayBuffer();if(n.endsWith(".zip")){const Z0=await JSZip.loadAsync(buf);const k0=Object.keys(Z0.files).find(k=>/\.(fb2|epub|txt)$/i.test(k));if(!k0)throw 0;buf=await Z0.files[k0].async("arraybuffer");n=k0.toLowerCase()}if(!/\.(txt|epub|fb2)$/.test(n))throw 0;
 const dec=(b,e)=>{try{return new TextDecoder(e||"utf-8").decode(b)}catch(x){return new TextDecoder("utf-8").decode(b)}};
 const cl=x=>x.textContent.replace(/\s+/g," ").trim(),xml=s=>new DOMParser().parseFromString(s,"application/xml");
 const paras=[],ch=[],R={paras,ch,title:"",author:"",cover:"",lang:""};
