@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kitobxon"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#2f6f5e"><link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAB+0lEQVR42u3d0Y2CUBCGUTH0w5Pt0IAPPFqDBViVTVkAgiFB7sxwTgP+e/Ptxc262W6Yxgt8c3UEiANxIA7EgTgQB+JAHIgDcYA4EAfiQByIA3EgDsSBOBAHiANxIA7EgTgQB+JAHIgDcYA4EAfiQByIA3EgDsSBOBAH4gBxIA7EgTgQB7H0bV/+/Xy1eunb415v5766Vv+Mp+Fxbzr6LDvrPFaCnPjPJVl21okjzomv78mys04c0U58aVWWnX5a4QQ/ysb8dpxvy7LTzcE5bg7EgTgQB+IAcSAOxIE4EAfiQByIg6r6OFMO+JjkLr/vzrLTzYE4EAfec4R+0JbZ6eZAHIgDcSAOxIE4EAeIA3EgDsSBOAjBJ8HK7nRzIA7EgfccoR+0ZXa6ORAH4kAciANxIA7EAeJAHIgDcSAOQvBJsLI73RyIA3HgPUfoB22ZnW4OxIE4EAfiQByIA3GAOBAH4kAciANxIA7EgTgQB4iDGHEc8Bcfu2zLstPNwWkeKzG/KeersuysdnNEO/elPVl2VnusxDn39SVZdv5JN0xjw6+54R8IbTruLDtLxYE3pIgDcSAOxAHiQByIA3EgDsSBOBAH4kAcIA7EgTgQB+JAHIgDcSAOxAHiQByIA3EgDsSBOBAH4kAciMMRIA7EgTgQB+JAHIgDcVDdBxNhZNlnx/+NAAAAAElFTkSuQmCC"><link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAB+0lEQVR42u3d0Y2CUBCGUTH0w5Pt0IAPPFqDBViVTVkAgiFB7sxwTgP+e/Ptxc262W6Yxgt8c3UEiANxIA7EgTgQB+JAHIgDcYA4EAfiQByIA3EgDsSBOBAHiANxIA7EgTgQB+JAHIgDcYA4EAfiQByIA3EgDsSBOBAH4gBxIA7EgTgQB7H0bV/+/Xy1eunb415v5766Vv+Mp+Fxbzr6LDvrPFaCnPjPJVl21okjzomv78mys04c0U58aVWWnX5a4QQ/ysb8dpxvy7LTzcE5bg7EgTgQB+IAcSAOxIE4EAfiQByIg6r6OFMO+JjkLr/vzrLTzYE4EAfec4R+0JbZ6eZAHIgDcSAOxIE4EAeIA3EgDsSBOAjBJ8HK7nRzIA7EgfccoR+0ZXa6ORAH4kAciANxIA7EAeJAHIgDcSAOQvBJsLI73RyIA3HgPUfoB22ZnW4OxIE4EAfiQByIA3GAOBAH4kAciANxIA7EgTgQB4iDGHEc8Bcfu2zLstPNwWkeKzG/KeersuysdnNEO/elPVl2VnusxDn39SVZdv5JN0xjw6+54R8IbTruLDtLxYE3pIgDcSAOxAHiQByIA3EgDsSBOBAH4kAcIA7EgTgQB+JAHIgDcSAOxAHiQByIA3EgDsSBOBAH4kAciMMRIA7EgTgQB+JAHIgDcVDdBxNhZNlnx/+NAAAAAElFTkSuQmCC">
+<title>Kitobxon: читалка для изучения языков</title>
+<style>
+:root{--bg:#faf8f3;--fg:#222;--mut:#7a766c;--card:#fff;--acc:#2f6f5e;--line:#e6e1d6;--hl:#d9ece5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="sepia"]){--bg:#15171a;--fg:#e4e2dc;--mut:#8d8a82;--card:#1f2226;--acc:#6fc4ab;--line:#2b2f34;--hl:#24403a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15171a;--fg:#e4e2dc;--mut:#8d8a82;--card:#1f2226;--acc:#6fc4ab;--line:#2b2f34;--hl:#24403a;color-scheme:dark}
+:root[data-theme="sepia"]{--bg:#f1e6cf;--fg:#3b2f1e;--mut:#8a7757;--card:#f8f0de;--line:#dccfae;--hl:#e3d3a8}
+*{box-sizing:border-box}html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+#app{max-width:640px;margin:0 auto;height:100%;display:flex;flex-direction:column}
+main{flex:1;overflow-y:auto;padding:20px 20px 24px}
+h1{font:600 26px Georgia,serif;margin:4px 0 16px}h2{font-size:15px;color:var(--mut);margin:22px 0 8px;font-weight:600}
+nav{display:flex;border-top:1px solid var(--line);background:var(--bg)}
+nav button{flex:1;padding:12px 4px;background:none;border:0;color:var(--mut);font:inherit;font-size:13px}
+nav button.on{color:var(--acc);font-weight:600}
+.book{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;color:inherit;font:inherit}
+.book b{display:block;font:600 18px Georgia,serif}.book small{color:var(--mut)}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:1px 9px;margin-right:6px;color:var(--mut)}
+.bar{height:3px;background:var(--line);border-radius:2px;margin-top:10px}.bar i{display:block;height:100%;background:var(--acc);border-radius:2px}
+.text{font-family:Georgia,"Times New Roman",serif;line-height:1.75}
+.text{padding:0 18px}.text p{margin:0 0 1em}.w{cursor:pointer;border-radius:3px}.w:active,.w.sel{background:var(--hl)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.ghost{background:none;border:0;color:var(--mut);font:inherit;padding:4px 0}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;background:var(--card);border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding:18px 20px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px #0003;max-height:70%;overflow-y:auto}
+.sheet h3{margin:0;font:600 22px Georgia,serif}.sheet p{margin:6px 0}.mut{color:var(--mut);font-size:14px}
+.btn{background:var(--acc);color:var(--bg);border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:600;margin:8px 8px 0 0}
+.btn.o{background:none;border:1px solid var(--line);color:var(--fg)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:10px}
+select,input[type=range]{font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px}
+.flash{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:40px 20px;text-align:center;margin:20px 0}
+.flash b{font:600 30px Georgia,serif}.empty{color:var(--mut);text-align:center;margin-top:50px}
+.book{display:flex!important;gap:14px;align-items:stretch}.bi{flex:1;min-width:0}
+.cv{width:64px;min-height:92px;flex:none;border-radius:6px 10px 10px 6px;color:#fff;padding:8px 6px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 4px 0 0 #0003,0 2px 6px #0003}.cv span{font:600 10px/1.2 Georgia,serif;word-break:break-word}
+.shelf{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}.shelf button{flex:none;border:1px solid var(--line);background:none;color:var(--mut);border-radius:99px;padding:5px 12px;font:inherit;font-size:14px}.shelf button.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.pager{display:flex;justify-content:center;gap:10px;margin-top:24px}.pg{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit}.pg.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+</style></head><body><div id="app"><main id="m"></main><nav id="nav"></nav></div>
+<script src="jszip.min.js"></script>
+<script>
+const T={
+en:{lib:"Library",words:"Words",set:"Settings",back:"Back",save:"Save word",saved:"Saved ✓",expl:"Explain sentence",ui:"Interface language",to:"Translate into",theme:"Theme",size:"Text size",auto:"Auto",light:"Light",dark:"Dark",sepia:"Sepia",hint:"Swipe left or right to turn pages. Tap any word to translate it. Tap a word, then “Explain sentence” for grammar.",none:"No saved words yet. Save words while reading.",rev:"Review",show:"Show",know:"Know it",again:"Again",done:"All done 🎉",think:"Thinking…",off:"No connection to the AI server. Check your internet.",err:"Could not get an answer. Try again.",del:"Delete",grammar:"Grammar",demo:"Demo text",close:"Close",all:"All",lang:"Language",level:"Level",upl:"Upload book (TXT, EPUB, FB2)",uplErr:"Could not read this file.",goto:"Go to page",go:"Go",sRead:"Reading",sDone:"Finished",sPlan:"Planned",sNone:"+ Shelf",chap:"Chapters",edit:"Edit",ttl:"Title",aut:"Author",cov:"Choose cover",saveB:"Save"},
+ru:{lib:"Библиотека",words:"Слова",set:"Настройки",back:"Назад",save:"Сохранить слово",saved:"Сохранено ✓",expl:"Разобрать предложение",ui:"Язык интерфейса",to:"Переводить на",theme:"Тема",size:"Размер текста",auto:"Авто",light:"Светлая",dark:"Тёмная",sepia:"Сепия",hint:"Листайте свайпом влево или вправо. Нажмите на слово, чтобы перевести. Затем «Разобрать предложение» покажет грамматику.",none:"Пока нет слов. Сохраняйте слова во время чтения.",rev:"Повторить",show:"Показать",know:"Знаю",again:"Ещё раз",done:"Всё повторено 🎉",think:"Думаю…",off:"Нет связи с ИИ-сервером. Проверьте интернет.",err:"Не удалось получить ответ. Попробуйте ещё раз.",del:"Удалить",grammar:"Грамматика",demo:"Учебный текст",close:"Закрыть",all:"Все",lang:"Язык",level:"Уровень",upl:"Загрузить книгу (TXT, EPUB, FB2)",uplErr:"Не удалось прочитать файл.",goto:"Перейти к странице",go:"Перейти",sRead:"Читаю",sDone:"Прочитано",sPlan:"В планах",sNone:"+ На полку",chap:"Главы",edit:"Изменить",ttl:"Название",aut:"Автор",cov:"Выбрать обложку",saveB:"Сохранить"},
+uz:{lib:"Kutubxona",words:"Soʻzlar",set:"Sozlamalar",back:"Orqaga",save:"Soʻzni saqlash",saved:"Saqlandi ✓",expl:"Gapni tahlil qilish",ui:"Interfeys tili",to:"Tarjima tili",theme:"Mavzu",size:"Matn oʻlchami",auto:"Avto",light:"Yorugʻ",dark:"Qorongʻi",sepia:"Sepiya",hint:"Varaq ochish uchun chapga yoki oʻngga suring. Tarjima uchun soʻzga bosing. Keyin «Gapni tahlil qilish» grammatikani koʻrsatadi.",none:"Hozircha soʻz yoʻq. Oʻqish paytida soʻzlarni saqlang.",rev:"Takrorlash",show:"Koʻrsatish",know:"Bilaman",again:"Yana",done:"Hammasi takrorlandi 🎉",think:"Oʻylayapman…",off:"AI serveri bilan aloqa yoʻq. Internetni tekshiring.",err:"Javob olinmadi. Yana urinib koʻring.",del:"Oʻchirish",grammar:"Grammatika",demo:"Oʻquv matni",close:"Yopish",all:"Hammasi",lang:"Til",level:"Daraja",upl:"Kitob yuklash (TXT, EPUB, FB2)",uplErr:"Faylni oʻqib boʻlmadi.",goto:"Sahifaga oʻtish",go:"Oʻtish",sRead:"Oʻqiyapman",sDone:"Oʻqilgan",sPlan:"Rejada",sNone:"+ Javonga",chap:"Boblar",edit:"Tahrirlash",ttl:"Nomi",aut:"Muallif",cov:"Muqovani tanlash",saveB:"Saqlash"}};
+const MORE=[
+{id:"pp",lang:"en",lv:"B2",title:"Pride and Prejudice",au:"Jane Austen",p:["It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.","However little known the feelings or views of such a man may be on his first entering a neighbourhood, this truth is so well fixed in the minds of the surrounding families, that he is considered the rightful property of some one or other of their daughters."]},
+{id:"fx",lang:"en",lv:"A2",title:"The Fox and the Grapes",au:t=>t.demo,p:["A hungry fox saw some grapes on a high branch. The grapes looked sweet and ripe.","He jumped and jumped, but he could not reach them. At last he walked away and said, “They are probably sour anyway.”"]},
+{id:"tt",lang:"ru",lv:"B1",title:"Толстый и тонкий",au:"А. П. Чехов",p:["На вокзале Николаевской железной дороги встретились два приятеля: один толстый, другой тонкий. Толстый только что пообедал на вокзале, и губы его, подёрнутые маслом, лоснились, как спелые вишни.","Пахло от него хересом и флёрдоранжем. Тонкий же только что вышел из вагона и был навьючен чемоданами, узлами и картонками."]},
+{id:"fam",lang:"uz",lv:"A1",title:"Mening oilam",au:t=>t.demo,p:["Mening ismim Aziz. Men Toshkentda yashayman. Mening oilam katta: dadam, oyim, akam va singlim bor.","Dadam shifokor. Oyim oʻqituvchi. Biz har kuni kechqurun birga ovqat yeymiz."]}];
+const LN={en:"English",ru:"Russian",uz:"Uzbek (Latin script)"};
+const BOOKS=[
+{id:"hp",lang:"en",lv:"B2",title:"The Happy Prince",au:"Oscar Wilde",p:["High above the city, on a tall column, stood the statue of the Happy Prince. He was gilded all over with thin leaves of fine gold, for eyes he had two bright sapphires, and a large red ruby glowed on his sword-hilt.","He was very much admired indeed. “He is as beautiful as a weathercock,” remarked one of the Town Councillors who wished to gain a reputation for having artistic tastes."]},
+{id:"ch",lang:"ru",lv:"B2",title:"Хамелеон",au:"А. П. Чехов",p:["Через базарную площадь идёт полицейский надзиратель Очумелов в новой шинели и с узелком в руке. За ним шагает рыжий городовой с решетом, доверху наполненным конфискованным крыжовником.","Кругом тишина. Ни души. Открытые двери лавок и кабаков глядят на свет божий уныло, как голодные пасти; около них нет даже нищих."]},
+{id:"uz",lang:"uz",lv:"A2",title:"Kitob doʻsti",au:t=>t.demo,p:["Bugun havo juda yaxshi. Men bolalar bogʻiga bordim va skameykada oʻtirdim. Qoʻlimda yangi kitob bor edi.","Kitobni oʻqiyotganimda yonimga bir kampir keldi. U menga kitoblarimizdan birini sovgʻa qildi. Men xursand boʻldim."]}];
+BOOKS.push(...MORE);
+const DEF={ui:"ru",to:"ru",theme:"auto",size:19,words:[],mine:[],st:{},prog:{}};
+let S=Object.assign({},DEF);try{S=Object.assign(S,JSON.parse(localStorage.getItem("kx")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("kx",JSON.stringify(S))}catch(e){}};
+const t=k=>T[S.ui][k];const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let pg=0,tab="lib",book=null,sheet=null,sample=null,card=null;
+const M=document.getElementById("m"),N=document.getElementById("nav");
+function applyTheme(){if(S.theme==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",S.theme)}
+const API_URL="https://YOUR-SERVER.onrender.com";const API_TOKEN="";
+function render(){M.onclick=null;M.ontouchstart=null;M.ontouchend=null;applyTheme();document.documentElement.lang=S.ui;
+N.style.display=book?"none":"flex";
+N.innerHTML=[["lib",t("lib")],["words",t("words")+(S.words.length?" ("+S.words.length+")":"")],["set",t("set")]].map(([k,l])=>`<button class="${tab===k?"on":""}" data-t="${k}">${l}</button>`).join("");
+N.querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;card=null;render()});
+if(book)return reader();if(tab==="lib")return lib();if(tab==="words")return words();settings()}
+const allBooks=()=>BOOKS.concat(S.mine||[]);
+let fl={l:"all",v:"all",s:"all"},ul="en",an=0,tx0=0,ty0=0;
+function pagerHTML(){const n=book.p.length;if(n<=7)return book.p.map((_,i)=>`<button class="pg ${i===pg?"on":""}" data-p="${i}">${i+1}</button>`).join("");return `<button class="pg" data-p="${Math.max(0,pg-1)}">‹</button><button class="ghost" id="pjb" style="align-self:center;font-size:16px">${pg+1} / ${n}</button><button class="pg" data-p="${Math.min(n-1,pg+1)}">›</button>`}
+function filters(){const o=(a,v)=>a.map(x=>`<option value="${x}" ${v===x?"selected":""}>${x.toUpperCase()}</option>`).join("");return `<div class="shelf">${["all","reading","plan","done"].map(k=>`<button data-sh="${k}" class="${fl.s===k?"on":""}">${k==="all"?t("all"):t({reading:"sRead",plan:"sPlan",done:"sDone"}[k])}</button>`).join("")}</div><div style="display:flex;gap:8px;margin-bottom:14px"><select id="fl"><option value="all">${t("lang")}: ${t("all")}</option>${o(["en","ru","uz"],fl.l)}</select><select id="fv"><option value="all">${t("level")}: ${t("all")}</option>${["A1","A2","B1","B2"].map(x=>`<option value="${x}" ${fl.v===x?"selected":""}>${x}</option>`).join("")}</select></div>`}
+function paginate(ps){const pages=[];let cur=[],n=0;for(const p of ps){cur.push(p);n+=p.length;if(n>900){pages.push(cur.join("\n"));cur=[];n=0}}if(cur.length)pages.push(cur.join("\n"));return pages}
+async function readFile(f){const n=f.name.toLowerCase(),buf=await f.arrayBuffer();const dec=(b,e)=>{try{return new TextDecoder(e||"utf-8").decode(b)}catch(x){return new TextDecoder("utf-8").decode(b)}};const clean=p=>p.textContent.replace(/\s+/g," ").trim();
+if(n.endsWith(".epub")){const Z=await JSZip.loadAsync(buf),out=[];const ks=Object.keys(Z.files).filter(k=>/\.(xhtml|html|htm)$/i.test(k)&&!/(nav|toc)/i.test(k)).sort();for(const k of ks){const d=new DOMParser().parseFromString(await Z.files[k].async("string"),"text/html");d.querySelectorAll("p").forEach(p=>{const s=clean(p);if(s)out.push(s)})}return out}
+if(n.endsWith(".fb2")){const m=dec(buf.slice(0,200),"latin1").match(/encoding=["']([^"']+)/i);const d=new DOMParser().parseFromString(dec(buf,m&&m[1]),"text/xml");return [...d.querySelectorAll("body p")].map(clean).filter(Boolean)}
+return dec(buf).split(/\n+/).map(s=>s.trim()).filter(Boolean)}
+function editBook(id){const b=S.mine.find(x=>x.id===id);if(!b)return;let e=document.getElementById("sh");if(!e){e=document.createElement("div");e.id="sh";e.className="sheet";document.getElementById("app").appendChild(e)}
+const st="width:100%;font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px;margin:4px 0 10px";
+e.innerHTML=`<h3>${t("edit")}</h3><p class="mut" style="margin-top:10px">${t("ttl")}</p><input id="et" style="${st}" value="${esc(b.title)}"><p class="mut">${t("aut")}</p><input id="ea" style="${st}" value="${esc(b.au||"")}"><button class="btn o" id="ec" style="margin:0 8px 8px 0">${t("cov")}</button><input type="file" id="ef" accept="image/*" hidden><div><button class="btn" id="es">${t("saveB")}</button><button class="btn o" id="ex">${t("close")}</button></div>`;
+let cv=b.cover;const g=i=>document.getElementById(i);
+g("ec").onclick=()=>g("ef").click();
+g("ef").onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{cv=await shrink(r.result);g("ec").textContent="✓ "+t("cov")};r.readAsDataURL(f)};
+g("ex").onclick=()=>e.remove();
+g("es").onclick=()=>{b.title=g("et").value.trim()||b.title;b.au=g("ea").value.trim();b.cover=cv||"";save();e.remove();lib()}}
+function wireLib(){const g=id=>document.getElementById(id);
+M.querySelectorAll("[data-ed]").forEach(x=>x.onclick=e=>{e.stopPropagation();editBook(x.dataset.ed)});
+M.querySelectorAll("[data-x]").forEach(x=>x.onclick=e=>{e.stopPropagation();S.mine=S.mine.filter(b=>b.id!==x.dataset.x);delete S.prog[x.dataset.x];save();lib()});
+M.querySelectorAll("[data-sh]").forEach(b=>b.onclick=()=>{fl.s=b.dataset.sh;lib()});
+M.querySelectorAll("[data-st]").forEach(x=>x.onclick=e=>{e.stopPropagation();const o=[undefined,"plan","reading","done"],id=x.dataset.st,nx=o[(o.indexOf(S.st[id])+1)%4];if(nx)S.st[id]=nx;else delete S.st[id];save();lib()});
+if(!M.querySelector(".book"))M.insertAdjacentHTML("beforeend",'<p class="empty">—</p>');
+g("fl").onchange=e=>{fl.l=e.target.value;lib()};g("fv").onchange=e=>{fl.v=e.target.value;lib()};
+M.insertAdjacentHTML("beforeend",`<div class="row" style="border:0;margin-top:14px"><select id="ul">${["en","ru","uz"].map(x=>`<option value="${x}" ${ul===x?"selected":""}>${x.toUpperCase()}</option>`).join("")}</select><button class="btn" id="up" style="margin:0">${t("upl")}</button></div><p class="mut" id="um"></p><input type="file" id="fi" accept=".txt,.epub,.fb2" hidden>`);
+g("ul").onchange=e=>{ul=e.target.value};g("up").onclick=()=>g("fi").click();
+g("fi").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const r=await readBook(f),pp=paginate2(r.paras,r.ch);if(!pp.pages.length)throw 0;S.mine.push({id:"u"+Date.now(),lang:r.lang||ul,lv:"",title:r.title||f.name.replace(/\.[^.]+$/,""),au:r.author||"",cover:r.cover||"",chapters:pp.chapters,p:pp.pages});save();lib()}catch(x){g("um").textContent=t("uplErr")}}}
+function wrapW(p,w){let o="",l=0;for(const m of p.matchAll(w)){o+=esc(p.slice(l,m.index))+`<span class="w">${esc(m[0])}</span>`;l=m.index+m[0].length}return o+esc(p.slice(l))}
+const CH=/^(глава|часть|chapter|part|bob|qism)(?=[\s.:\d]|$)/i,RN=/^[IVXLC]+\.?$/;
+function shrink(u){return new Promise(r=>{const i=new Image();i.onload=()=>{const k=Math.min(1,150/i.width),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",.7))};i.onerror=()=>r("");i.src=u})}
+async function readBook(f){const n=f.name.toLowerCase(),buf=await f.arrayBuffer();
+const dec=(b,e)=>{try{return new TextDecoder(e||"utf-8").decode(b)}catch(x){return new TextDecoder("utf-8").decode(b)}};
+const cl=x=>x.textContent.replace(/\s+/g," ").trim(),xml=s=>new DOMParser().parseFromString(s,"application/xml");
+const paras=[],ch=[],R={paras,ch,title:"",author:"",cover:"",lang:""};
+const add=(s,h)=>{if(!s)return;if(h&&s.length<90)ch.push({t:s,i:paras.length});paras.push(s)};
+const lg=x=>{x=(x||"").slice(0,2).toLowerCase();return["en","ru","uz"].includes(x)?x:""};
+if(n.endsWith(".epub")){const Z=await JSZip.loadAsync(buf);let spine=[];
+try{const ct=xml(await Z.file("META-INF/container.xml").async("string"));const op=ct.getElementsByTagNameNS("*","rootfile")[0].getAttribute("full-path");const o=xml(await Z.file(op).async("string"));
+const g1=t=>{const e=o.getElementsByTagNameNS("*",t)[0];return e?e.textContent.trim():""};R.title=g1("title");R.author=g1("creator");R.lang=lg(g1("language"));
+const items={};for(const it of o.getElementsByTagNameNS("*","item"))items[it.getAttribute("id")]={h:it.getAttribute("href"),m:it.getAttribute("media-type")||"",p:it.getAttribute("properties")||""};
+const u=h=>decodeURIComponent(new URL(h,"http://x/"+op).pathname.slice(1));
+spine=[...o.getElementsByTagNameNS("*","itemref")].map(r=>items[r.getAttribute("idref")]).filter(Boolean).map(i=>u(i.h));
+let cv=Object.values(items).find(i=>/cover-image/.test(i.p));if(!cv){const m=[...o.getElementsByTagNameNS("*","meta")].find(m=>m.getAttribute("name")==="cover");if(m)cv=items[m.getAttribute("content")]}
+if(cv&&/^image\//.test(cv.m)){const z=Z.file(u(cv.h));if(z)R.cover=await shrink("data:"+cv.m+";base64,"+await z.async("base64"))}}catch(e){}
+if(!spine.length)spine=Object.keys(Z.files).filter(k=>/\.(xhtml|html|htm)$/i.test(k)&&!/(nav|toc)/i.test(k)).sort();
+for(const k of spine){const z=Z.file(k);if(!z)continue;const d=new DOMParser().parseFromString(await z.async("string"),"text/html");d.querySelectorAll("h1,h2,h3,p").forEach(e=>add(cl(e),/^H[12]$/.test(e.tagName)))}}
+else if(n.endsWith(".fb2")){const m=dec(buf.slice(0,200),"latin1").match(/encoding=["']([^"']+)/i);const d=xml(dec(buf,m&&m[1]));
+const ti=d.getElementsByTagNameNS("*","title-info")[0];
+if(ti){const g=t=>{const e=ti.getElementsByTagNameNS("*",t)[0];return e?cl(e):""};R.title=g("book-title");R.author=[g("first-name"),g("last-name")].filter(Boolean).join(" ");R.lang=lg(g("lang"));
+const im=ti.getElementsByTagNameNS("*","image")[0];if(im){const id=(im.getAttribute("l:href")||im.getAttribute("xlink:href")||im.getAttribute("href")||"").replace("#","");const b=[...d.getElementsByTagNameNS("*","binary")].find(x=>x.getAttribute("id")===id);if(b)R.cover=await shrink("data:"+(b.getAttribute("content-type")||"image/jpeg")+";base64,"+b.textContent.replace(/\s/g,""))}}
+const walk=nd=>{for(const c of nd.children){const t=c.localName;if(t==="title")add(cl(c),true);else if(t==="section")walk(c);else if(t==="p")add(cl(c));else if(["epigraph","poem","cite"].includes(t))c.querySelectorAll("p,v").forEach(p=>add(cl(p)))}};
+const bs=[...d.getElementsByTagNameNS("*","body")],bd=bs.find(b=>!b.getAttribute("name"))||bs[0];if(bd)walk(bd)}
+else{const ls=dec(buf).split(/\n+/).map(s=>s.trim()).filter(Boolean);ls.forEach(s=>add(s,s.length<60&&(CH.test(s)||RN.test(s))));if(ls.length>1&&ls[0].length<80&&!CH.test(ls[0])&&!RN.test(ls[0]))R.title=ls[0]}
+if(!ch.length)paras.forEach((s,i)=>{if(s.length<60&&(CH.test(s)||RN.test(s)))ch.push({t:s,i})});
+return R}
+function paginate2(ps,ch){const cm=new Map(ch.map(c=>[c.i,c.t])),pages=[],chs=[];let cur=[],n=0;const fl=()=>{if(cur.length)pages.push(cur.join("\n"));cur=[];n=0};
+ps.forEach((p,i)=>{if(cm.has(i)){fl();chs.push({t:cm.get(i),p:pages.length})}cur.push(p);n+=p.length;if(n>900)fl()});fl();
+return{pages:pages.slice(0,400),chapters:chs.filter(c=>c.p<400)}}
+function chapNow(){const c=(book.chapters||[]).filter(c=>c.p<=pg);return c.length?c[c.length-1].t:""}
+function chapSheet(){let e=document.getElementById("sh");if(!e){e=document.createElement("div");e.id="sh";e.className="sheet";document.getElementById("app").appendChild(e)}
+e.innerHTML=`<h3>${t("chap")}</h3>`+book.chapters.map((c,i)=>`<div class="row" data-c="${i}" style="cursor:pointer"><span>${esc(c.t)}</span><span class="mut">${c.p+1}</span></div>`).join("")+`<button class="btn o" id="cc">${t("close")}</button>`;
+e.querySelectorAll("[data-c]").forEach(x=>x.onclick=()=>{const c=book.chapters[+x.dataset.c];e.remove();go(c.p-pg)});document.getElementById("cc").onclick=()=>e.remove()}
+function cover(b){if(b.cover)return `<div class="cv" style="background:url(${b.cover}) center/cover"></div>`;const h={en:210,ru:10,uz:150}[b.lang];return`<div class="cv" style="background:linear-gradient(145deg,hsl(${h},45%,38%),hsl(${h},45%,22%))"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.5"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/></svg><span>${esc(b.title)}</span></div>`}
+function lib(){M.innerHTML=`<h1>Kitobxon</h1>`+filters()+allBooks().filter(b=>(fl.l==="all"||b.lang===fl.l)&&(fl.v==="all"||b.lv===fl.v)&&(fl.s==="all"||S.st[b.id]===fl.s)).map(b=>{const pr=S.prog[b.id]||0;const au=typeof b.au==="function"?b.au(T[S.ui]):b.au;return`<button class="book" data-id="${b.id}">${cover(b)}<div class="bi"><b>${esc(b.title)}</b><small>${esc(au)}</small><div style="margin-top:8px"><span class="tag">${b.lang.toUpperCase()}</span>${b.lv?`<span class="tag">${b.lv}</span>`:""}${/^u\d/.test(b.id)?`<span class="tag" data-ed="${b.id}">✎ ${t("edit")}</span><span class="tag" data-x="${b.id}">✕ ${t("del")}</span>`:""}<span class="tag" data-st="${b.id}" style="cursor:pointer">${S.st[b.id]?t({reading:"sRead",plan:"sPlan",done:"sDone"}[S.st[b.id]]):t("sNone")}</span></div><div class="bar"><i style="width:${pr}%"></i></div></div></button>`}).join("");
+M.querySelectorAll(".book").forEach(e=>e.onclick=()=>{book=allBooks().find(b=>b.id===e.dataset.id);pg=Math.min((S.page||{})[book.id]||0,book.p.length-1);if(S.st[book.id]!=="done")S.st[book.id]="reading";sheet=null;location.hash="read";render()});wireLib()}
+function reader(){const w=/[\p{L}\p{M}'’ʻʼ-]+/gu;
+M.innerHTML=`<div class="top"><button class="ghost" id="bk">← ${t("back")}</button><span class="mut" style="flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 8px">${esc(chapNow()||book.title)}</span>${book.chapters&&book.chapters.length?`<button class="ghost" id="chb">☰ ${t("chap")}</button>`:"<span></span>"}</div><div class="text" style="font-size:${S.size}px" id="tx">`+book.p[pg].split("\n").map((p,i)=>`<p data-i="${i}">`+wrapW(p,w)+`</p>`).join("")+`</div><div class="pager">${pagerHTML()}</div>${S.hinted?"":`<p class="mut" id="hint" style="margin-top:20px;text-align:center">${t("hint")}</p>`}<div style="height:${sheet?260:0}px"></div>`;
+document.getElementById("bk").onclick=()=>{if(location.hash==="#read"){history.back();setTimeout(()=>{if(book)closeBook()},300)}else closeBook()};const cb=document.getElementById("chb");if(cb)cb.onclick=chapSheet;
+S.page=S.page||{};S.page[book.id]=pg;if(pg===book.p.length-1&&book.p.length>1)S.st[book.id]="done";S.prog[book.id]=Math.max(S.prog[book.id]||0,Math.round((pg+1)/book.p.length*100));save();
+M.querySelectorAll(".pg").forEach(b=>b.onclick=()=>{pg=+b.dataset.p;card=null;sheet=null;showSheet();reader();M.scrollTop=0});
+const pb=document.getElementById("pjb");if(pb)pb.onclick=pageSheet;
+M.ontouchstart=e=>{tx0=e.touches[0].clientX;ty0=e.touches[0].clientY};
+M.ontouchend=e=>{const c=e.changedTouches[0],dx=c.clientX-tx0,dy=c.clientY-ty0;if(Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(dy))go(dx<0?1:-1)};
+const tel=document.getElementById("tx");if(an&&tel&&tel.animate){tel.animate([{transform:`translateX(${Math.sign(an)*40}px)`,opacity:0},{transform:"none",opacity:1}],{duration:200})}an=0;
+
+M.querySelectorAll(".w").forEach(e=>e.onclick=()=>lookup(e))}
+function sentence(el){const para=el.closest("p").textContent;const ss=para.match(/[^.!?…]+[.!?…]*/g)||[para];let pos=0,idx=0;const all=[...el.closest("p").querySelectorAll(".w")];const n=all.indexOf(el);let off=0;for(let i=0;i<n;i++){off=para.indexOf(all[i].textContent,off)+all[i].textContent.length}off=para.indexOf(el.textContent,off);for(const s of ss){const st=para.indexOf(s,pos);if(off>=st&&off<st+s.length)return s.trim();pos=st+s.length}return para}
+async function ask(prompt){if(!API_URL||API_URL.includes("YOUR-SERVER"))throw{code:"off"};let r;try{r=await fetch(API_URL+"/ai",{method:"POST",headers:{"Content-Type":"application/json","X-App-Token":API_TOKEN},body:JSON.stringify({prompt})})}catch(e){throw{code:"off"}}if(!r.ok)throw{code:"err"};return await r.json()}
+async function lookup(el){M.querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));el.classList.add("sel");if(!S.hinted){S.hinted=true;save();const hh=document.getElementById("hint");if(hh)hh.remove()}
+const word=el.textContent.replace(/^[-'’]+|[-'’]+$/g,""),sen=sentence(el);
+card={word,sen,state:"load"};showSheet();
+try{const r=await ask(`You are a dictionary for language learners. Book language: ${LN[book.lang]}. Word: "${word}". Sentence: "${sen}". Reply ONLY with JSON: {"lemma":"dictionary form","pos":"part of speech, in ${LN[S.to]}","translation":"meaning in this context, in ${LN[S.to]}","example":"short example sentence in ${LN[book.lang]}","note":"one short note on the form (case, tense, suffixes), in ${LN[S.to]}"}`);
+card={...card,...r,state:"ok"}}catch(e){card.state=e&&e.code==="not_granted"||e&&e.code==="off"?"off":"err"}showSheet()}
+function showSheet(){let e=document.getElementById("sh");if(!e){e=document.createElement("div");e.id="sh";e.className="sheet";document.getElementById("app").appendChild(e)}
+if(!card){e.remove();return}sheet=true;const c=card;let h="";
+if(c.state==="load")h=`<h3>${esc(c.word)}</h3><p class="mut">${t("think")}</p>`;
+else if(c.state==="off"||c.state==="err")h=`<h3>${esc(c.word)}</h3><p class="mut">${t(c.state)}</p>`;
+else if(c.state==="ok"){const sv=S.words.some(w=>w.word===c.lemma&&w.lang===book.lang);h=`<h3>${esc(c.word)} <span class="mut">→ ${esc(c.lemma||"")}</span></h3><p><b>${esc(c.translation||"")}</b> <span class="mut">${esc(c.pos||"")}</span></p><p class="mut">${esc(c.note||"")}</p><p class="mut"><i>${esc(c.example||"")}</i></p><button class="btn" id="sv" ${sv?"disabled":""}>${sv?t("saved"):t("save")}</button>`}
+else if(c.state==="ex")h=`<p class="mut">${esc(c.sen)}</p><p><b>${esc(c.tr||"")}</b></p><p>${esc(c.grammar||"")}</p>`;
+if(c.state!=="load"&&c.state!=="ex")h+=`<button class="btn o" id="ex">${t("expl")}</button>`;
+else if(c.state==="load")h+="";
+h+=`<button class="btn o" id="cl">${t("close")}</button>`;e.innerHTML=h;
+const sv=document.getElementById("sv");if(sv)sv.onclick=()=>{S.words.push({word:c.lemma||c.word,tr:c.translation,lang:book.lang,to:S.to,ex:c.example||"",id:Date.now()});save();showSheet()};
+const ex=document.getElementById("ex");if(ex)ex.onclick=explain;
+document.getElementById("cl").onclick=()=>{card=null;sheet=null;M.querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));showSheet()}}
+async function explain(){const sen=card.sen;card={word:"",sen,state:"load"};showSheet();
+try{const r=await ask(`Sentence in ${LN[book.lang]}: "${sen}". Reply ONLY with JSON: {"tr":"translation into ${LN[S.to]}","grammar":"short explanation of the key grammar and word forms in this sentence, 2-4 sentences, written in ${LN[S.to]}"}`);card={word:"",sen,...r,state:"ex"}}catch(e){card.state=e&&e.code==="not_granted"||e&&e.code==="off"?"off":"err"}showSheet()}
+let q=null,shown=false;
+function words(){const old=document.getElementById("sh");if(old)old.remove();
+if(!S.words.length){M.innerHTML=`<h1>${t("words")}</h1><p class="empty">${t("none")}</p>`;return}
+if(q){M.innerHTML=`<h1>${t("rev")}</h1>`+(q.length?`<div class="flash"><b>${esc(q[0].word)}</b>${shown?`<p>${esc(q[0].tr||"")}</p><p class="mut"><i>${esc(q[0].ex||"")}</i></p>`:""}</div>`+(shown?`<button class="btn" id="k">${t("know")}</button><button class="btn o" id="a">${t("again")}</button>`:`<button class="btn" id="s">${t("show")}</button>`):`<p class="empty">${t("done")}</p>`)+`<p><button class="ghost" id="x">← ${t("back")}</button></p>`;
+const g=id=>document.getElementById(id);if(g("s"))g("s").onclick=()=>{shown=true;words()};if(g("k"))g("k").onclick=()=>{q.shift();shown=false;words()};if(g("a"))g("a").onclick=()=>{q.push(q.shift());shown=false;words()};g("x").onclick=()=>{q=null;words()};return}
+M.innerHTML=`<h1>${t("words")}</h1><button class="btn" id="r">${t("rev")}</button>`+S.words.slice().reverse().map(w=>`<div class="row"><div><b>${esc(w.word)}</b> <span class="tag">${w.lang.toUpperCase()}</span><br><span class="mut">${esc(w.tr||"")}</span></div><button class="ghost" data-d="${w.id}">${t("del")}</button></div>`).join("");
+document.getElementById("r").onclick=()=>{q=S.words.slice().sort(()=>Math.random()-.5);shown=false;words()};
+M.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{S.words=S.words.filter(w=>w.id!=b.dataset.d);save();render()})}
+function settings(){const old=document.getElementById("sh");if(old)old.remove();
+const sel=(id,v)=>`<select id="${id}">${["en","ru","uz"].map(l=>`<option value="${l}" ${v===l?"selected":""}>${{en:"English",ru:"Русский",uz:"Oʻzbekcha"}[l]}</option>`).join("")}</select>`;
+M.innerHTML=`<h1>${t("set")}</h1><div class="row"><span>${t("ui")}</span>${sel("u",S.ui)}</div><div class="row"><span>${t("to")}</span>${sel("o",S.to)}</div><div class="row"><span>${t("theme")}</span><select id="th">${["auto","light","dark","sepia"].map(x=>`<option value="${x}" ${S.theme===x?"selected":""}>${t(x)}</option>`).join("")}</select></div><div class="row"><span>${t("size")}</span><input id="sz" type="range" min="15" max="28" value="${S.size}"></div>`;
+const g=id=>document.getElementById(id);
+g("u").onchange=e=>{S.ui=e.target.value;save();render()};g("o").onchange=e=>{S.to=e.target.value;save()};g("th").onchange=e=>{S.theme=e.target.value;save();render()};g("sz").oninput=e=>{S.size=+e.target.value;save()}}
+function pageSheet(){const n=book.p.length;let e=document.getElementById("sh");if(!e){e=document.createElement("div");e.id="sh";e.className="sheet";document.getElementById("app").appendChild(e)}
+e.innerHTML=`<h3>${t("goto")}</h3><p class="mut">1 – ${n}</p><div style="display:flex;gap:8px;align-items:center"><input id="pj" type="number" inputmode="numeric" min="1" max="${n}" value="${pg+1}" style="width:100px;font:inherit;font-size:20px;text-align:center;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px"><button class="btn" id="pg2" style="margin:0">${t("go")}</button><button class="btn o" id="pc" style="margin:0">${t("close")}</button></div>`;
+const i=document.getElementById("pj");i.focus();i.select();
+const jump=()=>{const v=Math.max(1,Math.min(n,parseInt(i.value)||pg+1));e.remove();go(v-1-pg)};
+document.getElementById("pg2").onclick=jump;document.getElementById("pc").onclick=()=>e.remove();i.onkeydown=ev=>{ev.stopPropagation();if(ev.key==="Enter")jump()}}
+function go(d){const n=Math.max(0,Math.min(book.p.length-1,pg+d));if(n===pg)return;an=d;pg=n;card=null;sheet=null;showSheet();reader();M.scrollTop=0}
+function closeBook(){book=null;sheet=null;card=null;const o=document.getElementById("sh");if(o)o.remove();render()}
+window.addEventListener("hashchange",()=>{if(location.hash!=="#read"&&book)closeBook()});
+document.onkeydown=e=>{if(!book)return;if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)};
+render();
+</script></body></html>
